@@ -5,7 +5,7 @@ if (!global.game_paused){
 		if (obj_player.sprite_index != spr_mike_PJ_lifting){
 			x		= obj_player.x;
 			y		= obj_player.y;
-			z		= 30;
+			z		= 48;
 			depth	= obj_player.depth-1;
 		}
 	}
