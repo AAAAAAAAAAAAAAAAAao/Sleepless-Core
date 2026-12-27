@@ -125,6 +125,7 @@
     {"name":"battle_state_victory_check","order":2,"path":"scripts/battle_state_victory_check/battle_state_victory_check.yy",},
     {"name":"begin_action","order":2,"path":"scripts/begin_action/begin_action.yy",},
     {"name":"dialogue_responses","order":2,"path":"scripts/dialogue_responses/dialogue_responses.yy",},
+    {"name":"draw_set_text","order":2,"path":"scripts/draw_set_text/draw_set_text.yy",},
     {"name":"drop_items","order":1,"path":"scripts/drop_items/drop_items.yy",},
     {"name":"Enemies","order":1,"path":"scripts/Enemies/Enemies.yy",},
     {"name":"enemy_chase","order":3,"path":"scripts/enemy_chase/enemy_chase.yy",},

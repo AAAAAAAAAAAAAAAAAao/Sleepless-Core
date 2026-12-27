@@ -14,7 +14,7 @@ function menu(_x, _y, _options, _description = -1, _width = undefined, _height =
 		
 		x_margin = 10;
 		y_margin = 10;
-		draw_set_font(fnt_text);
+		draw_set_text();
 		height_line = 15;
 		
 		

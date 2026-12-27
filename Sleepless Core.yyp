@@ -170,6 +170,7 @@
     {"id":{"name":"battle_state_victory_check","path":"scripts/battle_state_victory_check/battle_state_victory_check.yy",},},
     {"id":{"name":"begin_action","path":"scripts/begin_action/begin_action.yy",},},
     {"id":{"name":"dialogue_responses","path":"scripts/dialogue_responses/dialogue_responses.yy",},},
+    {"id":{"name":"draw_set_text","path":"scripts/draw_set_text/draw_set_text.yy",},},
     {"id":{"name":"drop_items","path":"scripts/drop_items/drop_items.yy",},},
     {"id":{"name":"Enemies","path":"scripts/Enemies/Enemies.yy",},},
     {"id":{"name":"enemy_chase","path":"scripts/enemy_chase/enemy_chase.yy",},},

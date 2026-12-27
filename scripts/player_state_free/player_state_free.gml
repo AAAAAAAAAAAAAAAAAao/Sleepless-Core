@@ -64,7 +64,7 @@ function player_state_free(){
 		ds_list_destroy(_activate_list);
 		
         if (activate and activate.entity_activate_script){
-            script_execute_array(activate.entity_activate_script, activate.entity_activate_args);
+            execute_array(activate.entity_activate_script, activate.entity_activate_args);
              //Якщо NPC, нехай дивиться на нас
             if (activate.entity_NPC){
                 with (activate){

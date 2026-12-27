@@ -1,4 +1,5 @@
 function save_game(){
+	
 	//Створити мапу для збереження
 	var _map = ds_map_create();
 	

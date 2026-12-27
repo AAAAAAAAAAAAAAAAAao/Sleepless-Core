@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"draw_set_text",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"draw_set_text",
+  "parent":{
+    "name":"Additions",
+    "path":"folders/Scripts/Additions.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}
