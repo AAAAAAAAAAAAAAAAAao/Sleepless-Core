@@ -50,13 +50,14 @@ global.enemies = {
 			
 			return [_action, _target];
 		},
-		evade_script:			function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+		evade_script: function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+			var _unconscious = has_status(status_effects, global.status_effects.unconscious);
+			
 			switch (_i) {
-				case 0: return lerp(_enemy_x, _enemy_x_to, 0.05);
-				case 1: return lerp(_enemy_y, _enemy_y_to, 0.05);
-				
-				case 2: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_x - 25, _enemy_x + 25),  _gun_restrict_x1, _gun_restrict_x2);
-				case 3: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2);
+				case 0: return _unconscious ? _enemy_x : lerp(_enemy_x, _enemy_x_to, 0.05);
+				case 1: return _unconscious ? _enemy_y : lerp(_enemy_y, _enemy_y_to, 0.05);
+				case 2: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_x - 25, _enemy_x + 25), _gun_restrict_x1, _gun_restrict_x2); break;
+				case 3: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2); break;
 			}
 		}
 	},
@@ -108,13 +109,14 @@ global.enemies = {
 			
 			return [_action, _target];
 		},
-		evade_script:			function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+		evade_script: function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+			var _unconscious = has_status(status_effects, global.status_effects.unconscious);
+			
 			switch (_i) {
-				case 0: return lerp(_enemy_x, _enemy_x_to, 0.05);
-				case 1: return lerp(_enemy_y, _enemy_y_to, 0.05);
-				
-				case 2: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_x - 25, _enemy_x + 25),  _gun_restrict_x1, _gun_restrict_x2);
-				case 3: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2);
+				case 0: return _unconscious ? _enemy_x : lerp(_enemy_x, _enemy_x_to, 0.05);
+				case 1: return _unconscious ? _enemy_y : lerp(_enemy_y, _enemy_y_to, 0.05);
+				case 2: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_x - 25, _enemy_x + 25), _gun_restrict_x1, _gun_restrict_x2); break;
+				case 3: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2); break;
 			}
 		}
 	},
@@ -166,13 +168,14 @@ global.enemies = {
 			
 			return [_action, _target];
 		},
-		evade_script:			function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+		evade_script: function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+			var _unconscious = has_status(status_effects, global.status_effects.unconscious);
+			
 			switch (_i) {
-				case 0: if (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(_enemy_x + irandom(10) - 5, _gun_restrict_x1, _gun_restrict_x2);
-				case 1: if (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(_enemy_y + irandom(10) - 5, _gun_restrict_y1, _gun_restrict_y2);
-				
-				case 2: return;
-				case 3: return;
+				case 0: return _unconscious ? _enemy_x : clamp(_enemy_x + irandom(10) - 5, _gun_restrict_x1, _gun_restrict_x2);
+				case 1: return _unconscious ? _enemy_y : clamp(_enemy_y + irandom(10) - 5, _gun_restrict_y1, _gun_restrict_y2);
+				case 2: return undefined;
+				case 3: return undefined;
 			}
 		}
 	},
@@ -224,13 +227,14 @@ global.enemies = {
 			
 			return [_action, _target];
 		},
-		evade_script:			function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+		evade_script: function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+			var _unconscious = has_status(status_effects, global.status_effects.unconscious);
+			
 			switch (_i) {
-				case 0: return lerp(_enemy_x, _enemy_x_to, 0.05);
-				case 1: return lerp(_enemy_y, _enemy_y_to, 0.05);
-				
-				case 2: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_x - 50, _enemy_x + 50),  _gun_restrict_x1, _gun_restrict_x2);
-				case 3: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_y - 50, _enemy_y + 50), _gun_restrict_y1, _gun_restrict_y2);
+				case 0: return _unconscious ? _enemy_x : lerp(_enemy_x, _enemy_x_to, 0.05);
+				case 1: return _unconscious ? _enemy_y : lerp(_enemy_y, _enemy_y_to, 0.05);
+				case 2: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_x - 25, _enemy_x + 25), _gun_restrict_x1, _gun_restrict_x2); break;
+				case 3: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2); break;
 			}
 		}
 	},
@@ -281,13 +285,14 @@ global.enemies = {
 			
 			return [_action, _target];
 		},
-		evade_script:			function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+		evade_script: function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+			var _unconscious = has_status(status_effects, global.status_effects.unconscious);
+			
 			switch (_i) {
-				case 0: return _enemy_x;
-				case 1: return _enemy_y;
-				
-				case 2: return _enemy_x;
-				case 3: return _enemy_y;
+				case 0: return _unconscious ? _enemy_x : lerp(_enemy_x, _enemy_x_to, 0.05);
+				case 1: return _unconscious ? _enemy_y : lerp(_enemy_y, _enemy_y_to, 0.05);
+				case 2: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_x - 25, _enemy_x + 25), _gun_restrict_x1, _gun_restrict_x2); break;
+				case 3: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2); break;
 			}
 		}
 	},
@@ -342,13 +347,14 @@ global.enemies = {
 			
 			return [_action, _target];
 		},
-		evade_script:			function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+		evade_script: function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+			var _unconscious = has_status(status_effects, global.status_effects.unconscious);
+			
 			switch (_i) {
-				case 0: return lerp(_enemy_x, _enemy_x_to, 0.05);
-				case 1: return lerp(_enemy_y, _enemy_y_to, 0.05);
-				
-				case 2: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_x - 25, _enemy_x + 25),  _gun_restrict_x1, _gun_restrict_x2);
-				case 3: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2);
+				case 0: return _unconscious ? _enemy_x : lerp(_enemy_x, _enemy_x_to, 0.05);
+				case 1: return _unconscious ? _enemy_y : lerp(_enemy_y, _enemy_y_to, 0.05);
+				case 2: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_x - 25, _enemy_x + 25), _gun_restrict_x1, _gun_restrict_x2); break;
+				case 3: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2); break;
 			}
 		}
 	},
@@ -401,13 +407,14 @@ global.enemies = {
 			
 			return [_action, _target];
 		},
-		evade_script:			function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+		evade_script: function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+			var _unconscious = has_status(status_effects, global.status_effects.unconscious);
+			
 			switch (_i) {
-				case 0: return lerp(_enemy_x, _enemy_x_to, 0.05);
-				case 1: return lerp(_enemy_y, _enemy_y_to, 0.05);
-				
-				case 2: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_x - 25, _enemy_x + 25),  _gun_restrict_x1, _gun_restrict_x2);
-				case 3: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2);
+				case 0: return _unconscious ? _enemy_x : lerp(_enemy_x, _enemy_x_to, 0.05);
+				case 1: return _unconscious ? _enemy_y : lerp(_enemy_y, _enemy_y_to, 0.05);
+				case 2: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_x - 25, _enemy_x + 25), _gun_restrict_x1, _gun_restrict_x2); break;
+				case 3: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2); break;
 			}
 		}
 	},
@@ -465,13 +472,14 @@ global.enemies = {
 			
 			return [_action, _target];
 		},
-		evade_script:			function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+		evade_script: function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+			var _unconscious = has_status(status_effects, global.status_effects.unconscious);
+			
 			switch (_i) {
-				case 0: return lerp(_enemy_x, _enemy_x_to, 0.05);
-				case 1: return lerp(_enemy_y, _enemy_y_to, 0.05);
-				
-				case 2: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_x - 25, _enemy_x + 25),  _gun_restrict_x1, _gun_restrict_x2);
-				case 3: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2);
+				case 0: return _unconscious ? _enemy_x : lerp(_enemy_x, _enemy_x_to, 0.05);
+				case 1: return _unconscious ? _enemy_y : lerp(_enemy_y, _enemy_y_to, 0.05);
+				case 2: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_x - 25, _enemy_x + 25), _gun_restrict_x1, _gun_restrict_x2); break;
+				case 3: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2); break;
 			}
 		}
 	},
@@ -529,13 +537,14 @@ global.enemies = {
 			
 			return [_action, _target];
 		},
-		evade_script:			function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+		evade_script: function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+			var _unconscious = has_status(status_effects, global.status_effects.unconscious);
+			
 			switch (_i) {
-				case 0: return lerp(_enemy_x, _enemy_x_to, 0.05);
-				case 1: return lerp(_enemy_y, _enemy_y_to, 0.05);
-				
-				case 2: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_x - 25, _enemy_x + 25),  _gun_restrict_x1, _gun_restrict_x2);
-				case 3: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2);
+				case 0: return _unconscious ? _enemy_x : lerp(_enemy_x, _enemy_x_to, 0.05);
+				case 1: return _unconscious ? _enemy_y : lerp(_enemy_y, _enemy_y_to, 0.05);
+				case 2: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_x - 25, _enemy_x + 25), _gun_restrict_x1, _gun_restrict_x2); break;
+				case 3: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2); break;
 			}
 		}
 	},
@@ -595,13 +604,14 @@ global.enemies = {
 			
 			return [_action, _target];
 		},
-		evade_script:			function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+		evade_script: function (_enemy_x, _enemy_y, _enemy_x_to, _enemy_y_to, _i, _time_passed, _gun_restrict_x1, _gun_restrict_x2, _gun_restrict_y1, _gun_restrict_y2) {
+			var _unconscious = has_status(status_effects, global.status_effects.unconscious);
+			
 			switch (_i) {
-				case 0: return lerp(_enemy_x, _enemy_x_to, 0.05);
-				case 1: return lerp(_enemy_y, _enemy_y_to, 0.05);
-				
-				case 2: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_x - 25, _enemy_x + 25),  _gun_restrict_x1, _gun_restrict_x2);
-				case 3: if (_time_passed % 90 == 0) and (!array_contains(status_effects, global.status_effects.unconscious)) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2);
+				case 0: return _unconscious ? _enemy_x : lerp(_enemy_x, _enemy_x_to, 0.05);
+				case 1: return _unconscious ? _enemy_y : lerp(_enemy_y, _enemy_y_to, 0.05);
+				case 2: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_x - 25, _enemy_x + 25), _gun_restrict_x1, _gun_restrict_x2); break;
+				case 3: if (!_unconscious && _time_passed % 90 == 0) return clamp(random_range(_enemy_y - 25, _enemy_y + 25), _gun_restrict_y1, _gun_restrict_y2); break;
 			}
 		}
 	},

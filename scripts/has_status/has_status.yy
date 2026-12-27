@@ -1,0 +1,13 @@
+{
+  "$GMScript":"v1",
+  "%Name":"has_status",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"has_status",
+  "parent":{
+    "name":"Additions",
+    "path":"folders/Scripts/Additions.yy",
+  },
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

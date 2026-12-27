@@ -104,7 +104,7 @@
   "isEcma":false,
   "LibraryEmitters":[],
   "MetaData":{
-    "IDEVersion":"2026.0.0.16",
+    "IDEVersion":"2026.1.1.34",
   },
   "name":"Sleepless Core",
   "resources":[
@@ -179,6 +179,7 @@
     {"id":{"name":"entity_destroy","path":"scripts/entity_destroy/entity_destroy.yy",},},
     {"id":{"name":"flash_effect","path":"scripts/flash_effect/flash_effect.yy",},},
     {"id":{"name":"Friends_scopes","path":"scripts/Friends_scopes/Friends_scopes.yy",},},
+    {"id":{"name":"has_status","path":"scripts/has_status/has_status.yy",},},
     {"id":{"name":"items","path":"scripts/items/items.yy",},},
     {"id":{"name":"load_game","path":"scripts/load_game/load_game.yy",},},
     {"id":{"name":"load_json_from_file","path":"scripts/load_json_from_file/load_json_from_file.yy",},},

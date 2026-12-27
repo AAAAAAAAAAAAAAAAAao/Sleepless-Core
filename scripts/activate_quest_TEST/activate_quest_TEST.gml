@@ -11,7 +11,7 @@ function activate_quest_TEST(){
 				global.quest_status[? "TEST_quest"] = 2;
 				global.ins_lifted 					= noone;
 				
-				with (TEST_obj_quest_man) sprite_index = TEST_spr_quest_man_satisfied;
+				with (TEST_obj_quest_man)  sprite_index = TEST_spr_quest_man_satisfied;
 				with (TEST_obj_quest_item) instance_destroy();
 				with (obj_player) {
 					sprite_standing = spr_mike_PJ_standing;
@@ -21,7 +21,7 @@ function activate_quest_TEST(){
 			else {
 				new_textbox("> I am in need of a fruit.");
 				new_textbox("> Bring it to me.", 0, c_lime, 
-					["5:I will.", "6:I won't."]);
+					["TEST_stranger_start:I will.", "TEST_stranger_rude:I won't."]);
 			}
 		} break;
 		

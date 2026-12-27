@@ -48,8 +48,7 @@ enemy_x 	= enemy_x_to;
 enemy_y		= enemy_y_to;
 
 enemy_sprite		= global.aim_target.sprites.facing;
-show_debug_message(enemy_sprite);
-enemy_evade_script 	= global.aim_target.evade_script;
+enemy_evade_script  = method(global.aim_target, global.aim_target.evade_script);
 
 depth = obj_battle.depth - 10;
 

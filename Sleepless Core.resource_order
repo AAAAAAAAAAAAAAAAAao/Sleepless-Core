@@ -132,6 +132,7 @@
     {"name":"enemy_wait","order":2,"path":"scripts/enemy_wait/enemy_wait.yy",},
     {"name":"enemy_wander","order":1,"path":"scripts/enemy_wander/enemy_wander.yy",},
     {"name":"Friends_scopes","order":2,"path":"scripts/Friends_scopes/Friends_scopes.yy",},
+    {"name":"has_status","order":1,"path":"scripts/has_status/has_status.yy",},
     {"name":"items","order":4,"path":"scripts/items/items.yy",},
     {"name":"load_json_from_file","order":3,"path":"scripts/load_json_from_file/load_json_from_file.yy",},
     {"name":"MACROS","order":10,"path":"scripts/MACROS/MACROS.yy",},
